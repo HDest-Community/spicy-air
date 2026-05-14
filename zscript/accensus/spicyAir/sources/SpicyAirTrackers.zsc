@@ -143,8 +143,8 @@ class SpicyAirSourceToken : SpicyAirTrackerToken {
         // If no amount emitted, don't spawn VFX particles.
         if (!amount) { HDCore.log('SpicyAir.SpicyAirTracker', LOGGING_TRACE, "No amount emitted"); return; }
 
-        // If Level or owner are frozen, don't spawn VFX particles.
-        if (Level.isFrozen() || owner.isFrozen()) { HDCore.log('SpicyAir.SpicyAirTracker', LOGGING_TRACE, "Owner/Level Frozen"); return; }
+        // If owner is frozen, don't spawn VFX particles.
+        if (owner.isFrozen()) { HDCore.log('SpicyAir.SpicyAirTracker', LOGGING_TRACE, "Owner Frozen"); return; }
 
         // If owner is dead, don't spawn VFX particles
         if (HDMath.isDead(owner)) { HDCore.log('SpicyAir.SpicyAirTracker', LOGGING_TRACE, "Owner is Dead"); return; }

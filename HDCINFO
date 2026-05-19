@@ -97,8 +97,8 @@ addSpicySink => { "name": "SpicyAirSink" }
 addSpicySink => { "name": "PlantBit" }
 
 // Backpack Spawn Pool Filters
-addBPSpawnPoolFilter => { "name": "Despicyto", "allowed": "#spicy_gasmask_allowBackpacks" }
-addBPSpawnPoolFilter => { "name": "DespicytoFilter", "allowed": "#spicy_gasmaskfilter_allowBackpacks" }
+addStorageItemListFilter => { "name": "Despicyto", "allowed": "#spicy_gasmask_allowBackpacks" }
+addStorageItemListFilter => { "name": "DespicytoFilter", "allowed": "#spicy_gasmaskfilter_allowBackpacks" }
 
 // Ammo Usages
 addAmmoUser => { "ammoName": "DespicytoFilter", "name": "Despicyto" }

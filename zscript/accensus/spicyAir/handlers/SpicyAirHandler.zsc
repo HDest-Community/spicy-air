@@ -81,73 +81,167 @@ class SpicyAirHandler : HDCoreStaticEventHandler {
     override void processCommand(HDCoreCommand cmd) {
         
         switch (cmd.command) {
-            case 'addSpicyMapBlacklist': {
-                let name = cmd.getNameParam("name");
-
-                if (name && mapBlacklist.find(name) == mapBlacklist.size()) mapBlacklist.push(name);
+            case 'configureSpicyAirHandler':
+                processConfigureSpicyAirHandlerCmd(cmd);
                 break;
-            }
-            case 'removeSpicyMapBlacklist': {
-                let name = cmd.getNameParam("name");
-
-                if (name && mapBlacklist.find(name) < mapBlacklist.size()) mapBlacklist.delete(mapBlacklist.find(name));
+            case 'addSpicyMapBlacklist':
+                processAddSpicyMapBlacklistCmd(cmd);
                 break;
-            }
-            case 'clearSpicyMapBlacklist': {
-                mapBlacklist.clear();
+            case 'removeSpicyMapBlacklist':
+                processRemoveSpicyMapBlacklistCmd(cmd);
                 break;
-            }
-            case 'addSpicyThingBlacklist': {
-                let name = cmd.getNameParam("name");
-
-                if (name && thingBlacklist.find(name) == thingBlacklist.size()) thingBlacklist.push(name);
+            case 'clearSpicyMapBlacklist':
+                processClearSpicyMapBlacklistCmd(cmd);
                 break;
-            }
-            case 'removeSpicyThingBlacklist': {
-                let name = cmd.getNameParam("name");
-
-                if (name && thingBlacklist.find(name) < thingBlacklist.size()) thingBlacklist.delete(thingBlacklist.find(name));
+            case 'addSpicyThingBlacklist':
+                processAddSpicyThingBlacklistCmd(cmd);
                 break;
-            }
-            case 'clearSpicyThingBlacklist': {
-                thingBlacklist.clear();
+            case 'removeSpicyThingBlacklist':
+                processRemoveSpicyThingBlacklistCmd(cmd);
                 break;
-            }
-            case 'addSpicySource': {
-                let name = cmd.getNameParam("name");
-
-                if (name && spicySources.find(name) == spicySources.size()) spicySources.push(name);
+            case 'clearSpicyThingBlacklist':
+                processClearSpicyThingBlacklistCmd(cmd);
                 break;
-            }
-            case 'removeSpicySource': {
-                let name = cmd.getNameParam("name");
-
-                if (name && spicySources.find(name) < spicySources.size()) spicySources.delete(spicySources.find(name));
+            case 'addSpicySource':
+                processAddSpicySourceCmd(cmd);
                 break;
-            }
-            case 'clearSpicySources': {
-                spicySources.clear();
+            case 'removeSpicySource':
+                processRemoveSpicySourceCmd(cmd);
                 break;
-            }
-            case 'addSpicySink': {
-                let name = cmd.getNameParam("name");
-
-                if (name && spicySinks.find(name) == spicySinks.size()) spicySinks.push(name);
+            case 'clearSpicySources':
+                processClearSpicySourcesCmd(cmd);
                 break;
-            }
-            case 'removeSpicySink': {
-                let name = cmd.getNameParam("name");
-
-                if (name && spicySinks.find(name) < spicySinks.size()) spicySinks.delete(spicySinks.find(name));
+            case 'addSpicySink':
+                processAddSpicySinkCmd(cmd);
                 break;
-            }
-            case 'clearSpicySinks': {
-                spicySinks.clear();
+            case 'removeSpicySink':
+                processRemoveSpicySinkCmd(cmd);
                 break;
-            }
+            case 'clearSpicySinks':
+                processClearSpicySinksCmd(cmd);
+                break;
             default: 
                 break;
         }
+    }
+
+    void processConfigureSpicyAirHandlerCmd(HDCoreCommand cmd) {
+
+        if (cmd.getBoolParam("clean")) {
+            processClearSpicyMapBlacklistCmd(cmd);
+            processClearSpicyThingBlacklistCmd(cmd);
+            processClearSpicySourcesCmd(cmd);
+            processClearSpicySinksCmd(cmd);
+        }
+
+        Array<name> namesArr;
+
+        // Add all configured Map Blacklist Entries
+        cmd.getArrayNameParam("mapBlacklist", namesArr);
+        forEach (name : namesArr) addMapBlacklist(name);
+
+        // Add all configured Thing Blacklist Entries
+        cmd.getArrayNameParam("thingBlacklist", namesArr);
+        forEach (name : namesArr) addThingBlacklist(name);
+
+        // Add all configured Spicy Air Sources
+        cmd.getArrayNameParam("spicySources", namesArr);
+        forEach (name : namesArr) addSpicySource(name);
+
+        // Add all configured Spicy Air Sinks
+        cmd.getArrayNameParam("spicySinks", namesArr);
+        forEach (name : namesArr) addSpicySink(name);
+    }
+
+    void processAddSpicyMapBlacklistCmd(HDCoreCommand cmd) {
+        
+        addMapBlacklist(cmd.getNameParam("name"));
+    }
+
+    void processRemoveSpicyMapBlacklistCmd(HDCoreCommand cmd) {
+        
+        removeMapBlacklist(cmd.getNameParam("name"));
+    }
+
+    void processClearSpicyMapBlacklistCmd(HDCoreCommand cmd) {
+        
+        mapBlacklist.clear();
+    }
+
+    void processAddSpicyThingBlacklistCmd(HDCoreCommand cmd) {
+        
+        addThingBlacklist(cmd.getNameParam("name"));
+    }
+
+    void processRemoveSpicyThingBlacklistCmd(HDCoreCommand cmd) {
+        
+        removeThingBlacklist(cmd.getNameParam("name"));
+    }
+
+    void processClearSpicyThingBlacklistCmd(HDCoreCommand cmd) {
+        
+        thingBlacklist.clear();
+    }
+
+    void processAddSpicySourceCmd(HDCoreCommand cmd) {
+        
+        addSpicySource(cmd.getNameParam("name"));
+    }
+
+    void processRemoveSpicySourceCmd(HDCoreCommand cmd) {
+        
+        removeSpicySource(cmd.getNameParam("name"));
+    }
+
+    void processClearSpicySourcesCmd(HDCoreCommand cmd) {
+        
+        spicySources.clear();
+    }
+
+    void processAddSpicySinkCmd(HDCoreCommand cmd) {
+        
+        addSpicySink(cmd.getNameParam("name"));
+    }
+
+    void processRemoveSpicySinkCmd(HDCoreCommand cmd) {
+        
+        removeSpicySink(cmd.getNameParam("name"));
+    }
+
+    void processClearSpicySinksCmd(HDCoreCommand cmd) {
+        spicySinks.clear();
+    }
+
+    void addMapBlacklist(name name) {
+        if (name && mapBlacklist.find(name) == mapBlacklist.size()) mapBlacklist.push(name);
+    }
+
+    void addThingBlacklist(name name) {
+        if (name && thingBlacklist.find(name) == thingBlacklist.size()) thingBlacklist.push(name);
+    }
+
+    void addSpicySource(name name) {
+        if (name && spicySources.find(name) == spicySources.size()) spicySources.push(name);
+    }
+
+    void addSpicySink(name name) {
+        if (name && spicySinks.find(name) == spicySinks.size()) spicySinks.push(name);
+    }
+
+    void removeMapBlacklist(name name) {
+        if (name && mapBlacklist.find(name) < mapBlacklist.size()) mapBlacklist.delete(mapBlacklist.find(name));
+    }
+
+    void removeThingBlacklist(name name) {
+        if (name && thingBlacklist.find(name) < thingBlacklist.size()) thingBlacklist.delete(thingBlacklist.find(name));
+    }
+
+    void removeSpicySource(name name) {
+        if (name && spicySources.find(name) < spicySources.size()) spicySources.delete(spicySources.find(name));
+    }
+
+    void removeSpicySink(name name) {
+        if (name && spicySinks.find(name) < spicySinks.size()) spicySinks.delete(spicySinks.find(name));
     }
 
     override void afterProcessCommands() {

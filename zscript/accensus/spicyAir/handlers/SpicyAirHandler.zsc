@@ -76,6 +76,20 @@ class SpicyAirHandler : HDCoreStaticEventHandler {
 
         if (!_spicySinkDistance) _spicySinkDistance           = CVar.GetCVar('spicy_sink_distance');
         if (!_spicySourceDistance) _spicySourceDistance       = CVar.GetCVar('spicy_source_distance');
+
+        cmdWhitelist.push('configureSpicyAirHandler');
+        cmdWhitelist.push('addSpicyMapBlacklist');
+        cmdWhitelist.push('removeSpicyMapBlacklist');
+        cmdWhitelist.push('clearSpicyMapBlacklist');
+        cmdWhitelist.push('addSpicyThingBlacklist');
+        cmdWhitelist.push('removeSpicyThingBlacklist');
+        cmdWhitelist.push('clearSpicyThingBlacklist');
+        cmdWhitelist.push('addSpicySource');
+        cmdWhitelist.push('removeSpicySource');
+        cmdWhitelist.push('clearSpicySources');
+        cmdWhitelist.push('addSpicySink');
+        cmdWhitelist.push('removeSpicySink');
+        cmdWhitelist.push('clearSpicySinks');
     }
 
     override void processCommand(HDCoreCommand cmd) {

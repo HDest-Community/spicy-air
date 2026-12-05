@@ -6,6 +6,19 @@ class SpicyAirDrug : HDDrug {
     private int _processedCounter;
     private int _spicyLevel;
 
+    override void displayOverlay(HDStatusbar sb, HDPlayerPawn hdp) {
+
+        sb.SetSize(0, 320, 200);
+        sb.BeginHUD(forceScaled: true);
+
+        if (amount) {
+            sb.fill(
+                Color(int(clamp(64 * (amount / (Level.airSupply * _maxSpiciness.getFloat())), 0, 64)), 167, 181, 94),
+                0, 0, Screen.getWidth(), Screen.getHeight()
+            );
+        }
+    }
+
     override void onHeartbeat(HDPlayerPawn hdp) {
 
         // If we don't have any in our system, quit.
